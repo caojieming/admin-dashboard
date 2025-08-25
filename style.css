@@ -1,6 +1,6 @@
 * {
     /* optional outline */
-    outline: 1px solid red;
+    /* outline: 1px solid red; */
 
     /* just default everything to 0 */
     margin: 0px;
@@ -8,7 +8,7 @@
 }
 
 p {
-    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-family: Geneva, Verdana, Tahoma, sans-serif;
 }
 
 body {
@@ -23,7 +23,7 @@ body {
     display: grid;
     /* row sections: Dashboard (title), navigation, "branding", blank to push everything up */
     grid-template-rows: 1fr 6fr 3fr 2fr;
-    gap: 20px;
+    gap: 30px;
     
     background-color: rgb(0, 166, 255);
 
@@ -32,23 +32,61 @@ body {
 #sidebar p {
     color: white;
 }
+
 #dashboard {
-    
+    display: flex;
 }
+#dashboard img {
+    width: 60px;
+    color: white;
+}
+#dashboard p {
+    align-content: center;
+    margin-left: 10px;
+
+    font-size: 24px;
+    font-weight: bold;
+}
+
 #navigation {
     display: grid;
     grid-template-rows: repeat(6, 1fr);
 
-    gap: 10px;
+    gap: 4px;
 }
+/* set all direct children of navigation to flex */
 #navigation > * {
-
+    display: flex;
 }
+#navigation img {
+    margin-left: 15px;
+    width: 30px;
+}
+#navigation p {
+    align-content: center;
+    margin-left: 10px;
+
+    font-size: 18px;
+}
+
 #branding {
     display: grid;
     grid-template-rows: repeat(3, 1fr);
 
-    gap: 10px;
+    gap: 4px;
+}
+#branding > * {
+    display: flex;
+}
+#branding img {
+    margin-left: 15px;
+    width: 30px;
+}
+#branding p {
+    align-content: center;
+    margin-left: 10px;
+
+    font-size: 18px;
 }
 
 
