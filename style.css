@@ -1,14 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');
+
 * {
     /* optional outline */
-    /* outline: 1px solid red; */
+    outline: 1px solid red;
 
     /* just default everything to 0 */
     margin: 0px;
     padding: 0px;
 }
 
-p {
-    font-family: Geneva, Verdana, Tahoma, sans-serif;
+p, button {
+    font-family: Roboto, Verdana, Geneva, Tahoma, sans-serif;
 }
 
 body {
@@ -17,12 +19,13 @@ body {
 }
 
 
+
 #sidebar {
     grid-column: 1/2;
     grid-row: 1/3;
     display: grid;
     /* row sections: Dashboard (title), navigation, "branding", blank to push everything up */
-    grid-template-rows: 1fr 6fr 3fr 2fr;
+    grid-template-rows: 1fr 6fr 3fr 4fr;
     gap: 30px;
     
     background-color: rgb(0, 166, 255);
@@ -37,57 +40,56 @@ body {
     display: flex;
 }
 #dashboard img {
-    width: 60px;
+    width: 50px;
     color: white;
 }
 #dashboard p {
     align-content: center;
     margin-left: 10px;
 
-    font-size: 24px;
+    font-size: 22px;
     font-weight: bold;
 }
 
 #navigation {
     display: grid;
     grid-template-rows: repeat(6, 1fr);
-
-    gap: 4px;
 }
 /* set all direct children of navigation to flex */
 #navigation > * {
     display: flex;
 }
 #navigation img {
-    margin-left: 15px;
-    width: 30px;
+    margin-left: 12px;
+    width: 25px;
 }
 #navigation p {
     align-content: center;
     margin-left: 10px;
 
     font-size: 18px;
+    font-weight: bold;
 }
 
 #branding {
     display: grid;
     grid-template-rows: repeat(3, 1fr);
-
-    gap: 4px;
 }
 #branding > * {
     display: flex;
 }
 #branding img {
-    margin-left: 15px;
-    width: 30px;
+    margin-left: 12px;
+    width: 25px;
 }
 #branding p {
     align-content: center;
     margin-left: 10px;
 
     font-size: 18px;
+    font-weight: bold;
 }
+
 
 
 #header {
@@ -99,35 +101,118 @@ body {
 
     padding: 10px;
 }
+
 #searchbar {
     grid-row: 1/2;
     grid-column: 1/2;
     
+    display: flex;
 }
+#searchbar img {
+    margin-left: 20px;
+    width: 25px;
+}
+#searchbar input {
+    margin-left: 10px;
+    /* margin-right: 10px; */
+    /* I can't set the height directly because it messes with flexbox, so I have to make do */
+    margin-top: 10px;
+    margin-bottom: 10px;
+
+    /* extends search bar to end of container */
+    flex-grow: 1;
+    overflow: auto;
+
+    font-size: 20px;
+
+    background-color: rgb(219, 226, 236);
+
+    border: none;
+    border-radius: 50px;
+
+    /* start typing to the right a bit more */
+    padding-left: 20px;
+}
+
 #notif {
     grid-row: 1/2;
     grid-column: 2/3;
-    
+    display: flex;
+    justify-content: end;
 }
+#notif img {
+    margin-right: 20px;
+    width: 25px;
+}
+
 #user {
     grid-row: 1/2;
     grid-column: 3/4;
-    
+    display: flex;
 }
+#user img {
+    width: 40px;
+}
+#user p {
+    margin-left: 20px;
+    align-content: center;
+    font-weight: bold;
+}
+
 #user-title {
     grid-row: 2/3;
     grid-column: 1/2;
+    display: flex;
 }
+#user-title img {
+    margin-left: 20px;
+    width: 60px;
+}
+#user-title p {
+    margin-left: 20px;
+    align-content: center;
+
+    flex-grow: 1;
+    overflow: auto;
+
+    font-weight: bold;
+    font-size: 22px;
+}
+#user-title p::first-line {
+    font-size: 12px;
+}
+
 #actions {
     grid-row: 2/3;
     grid-column: 2/4;
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     gap: 10px;
+
+    /* horizontally centers all children for some reason */
+    text-align: center;
 }
 #actions > .action {
-
+    /* vertically centers */
+    align-content: center;
 }
+.action button {
+    width: 100px;
+    height: 40px;
+
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+
+    border-radius: 20px;
+    border: none;
+
+    background-color: rgb(0, 166, 255);
+}
+.action button:active {
+    background-color: rgb(0, 99, 152);
+}
+
 
 
 #main-content {
